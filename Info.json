@@ -1,0 +1,9 @@
+{
+  "Id": "PortraitPackLocalizer",
+  "DisplayName": "Portrait Pack Localizer",
+  "Author": "Linapse",
+  "Version": "1.0.0",
+  "ManagerVersion": "0.22.0",
+  "AssemblyName": "PortraitPackLocalizer.dll",
+  "EntryMethod": "PortraitPackLocalizer.Main.Load"
+}

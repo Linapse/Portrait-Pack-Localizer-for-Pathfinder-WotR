@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>PortraitPackLocalizer</AssemblyName>
+    <RootNamespace>PortraitPackLocalizer</RootNamespace>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <DisableImplicitFrameworkReferences>true</DisableImplicitFrameworkReferences>
+    <AutomaticallyUseReferenceAssemblyPackages>false</AutomaticallyUseReferenceAssemblyPackages>
+    <NoStdLib>true</NoStdLib>
+    <WrathPath Condition="'$(WrathPath)'==''">C:\Program Files (x86)\Steam\steamapps\common\Pathfinder Second Adventure</WrathPath>
+    <Managed>$(WrathPath)\Wrath_Data\Managed</Managed>
+    <FrameworkPathOverride>$(Managed)</FrameworkPathOverride>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="mscorlib"><HintPath>$(Managed)\mscorlib.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="System"><HintPath>$(Managed)\System.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="System.Core"><HintPath>$(Managed)\System.Core.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityModManager" Condition="Exists('$(Managed)\UnityModManager\UnityModManager.dll')"><HintPath>$(Managed)\UnityModManager\UnityModManager.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityModManager" Condition="!Exists('$(Managed)\UnityModManager\UnityModManager.dll')"><HintPath>$(Managed)\UnityModManager.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Newtonsoft.Json"><HintPath>$(Managed)\Newtonsoft.Json.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.CoreModule"><HintPath>$(Managed)\UnityEngine.CoreModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.IMGUIModule"><HintPath>$(Managed)\UnityEngine.IMGUIModule.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+  <Target Name="AssembleMod" AfterTargets="Build">
+    <MakeDir Directories="$(WrathPath)\Mods\PortraitPackLocalizer" />
+    <Copy SourceFiles="$(OutputPath)$(AssemblyName).dll" DestinationFolder="$(WrathPath)\Mods\PortraitPackLocalizer" />
+    <Copy SourceFiles="Info.json" DestinationFolder="$(WrathPath)\Mods\PortraitPackLocalizer" />
+  </Target>
+</Project>
