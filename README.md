@@ -10,7 +10,7 @@
 > on **ANY game language** — with one button.
 > An add-on for Unity Mod Manager for **Pathfinder: Wrath of the Righteous**.
 
-📦 **Nexus Mods:** `NEXUS_MOD_URL`
+📦 **Nexus Mods:** [Portrait Pack Localizer](https://www.nexusmods.com/pathfinderwrathoftherighteous/mods/1306)
 
 ## 🐛 The Problem
 Portrait packs use **English folder names**, but Custom NPC Portraits creates folders
